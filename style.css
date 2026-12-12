@@ -1,4 +1,4 @@
-*{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -14,10 +14,26 @@ body {
 .page {
     min-height: 100vh;
     display: flex;
-    flex-direction: colum;
+    flex-direction: column;
     align-items: center;
     padding: 32px 16px;
 }
+
+.header,
+.container,
+.footer {
+    width: 100%;
+    max-width: 760px;
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #6b7280;
+}
+
 .profile-card,
 .section-card {
     background-color: #ffffff;
@@ -27,12 +43,18 @@ body {
     box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
     border: 1px solid #e5e7eb;
 }
+
+.section-card h3 {
+    margin-bottom: 8px;
+}
+
 .profile-card {
     display: grid;
     grid-template-columns: 110px 1fr;
     gap: 20px;
     align-items: center;
 }
+
 .avatar {
     width: 96px;
     height: 96px;
@@ -44,14 +66,28 @@ body {
     color: #f9fafb;
     font-size: 32px;
 }
+
+.profile-role {
+    color: #4338ca;
+    font-weight: 600;
+}
+
 .info-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px 16px;
+    margin-top: 8px;
 }
+
+.info-label {
+    color: #6b7280;
+    margin-right: 8px;
+}
+
 .tag-list {
     list-style: none;
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -61,11 +97,74 @@ body {
     border-radius: 999px;
     background-color: #eef2ff;
     color: #4338ca;
-
 }
+
+/* 프로젝트 카드 */
+.project-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.project-card:hover {
+    border-color: #a5b4fc;
+    box-shadow: 0 6px 18px rgba(67, 56, 202, 0.10);
+}
+
+.project-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+}
+
+.project-meta,
+.project-role {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.project-role {
+    margin: 6px 0 10px;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #4338ca;
+    font-weight: 600;
+}
+
+/* 프로젝트 소개 페이지 */
+.doc h1 { font-size: 26px; margin: 8px 0 12px; }
+.doc h2 { font-size: 21px; margin: 28px 0 10px; padding-bottom: 4px; border-bottom: 2px solid #e5e7eb; }
+.doc h3 { font-size: 17px; margin: 20px 0 8px; }
+.doc p, .doc ul, .doc ol, .doc table, .doc pre { margin-bottom: 12px; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc a { color: #4338ca; word-break: break-all; }
+.doc hr { border: 0; border-top: 1px solid #e5e7eb; margin: 20px 0; }
+.doc code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+.doc pre { background: #111827; color: #e5e7eb; padding: 14px 16px; border-radius: 10px; overflow-x: auto; }
+.doc pre code { background: none; padding: 0; color: inherit; }
+.doc .table-wrap { overflow-x: auto; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.doc th, .doc td { border: 1px solid #e5e7eb; padding: 6px 10px; text-align: left; vertical-align: top; }
+.doc th { background: #f9fafb; }
+.back { display: inline-block; margin-bottom: 12px; color: #4338ca; text-decoration: none; }
+
 .footer {
     text-align: center;
     margin-top: 12px;
     color: #9ca3af;
-    
+}
+
+@media (max-width: 520px) {
+    .profile-card { grid-template-columns: 1fr; text-align: center; }
+    .avatar { margin: 0 auto; }
+    .info-grid { grid-template-columns: 1fr; }
 }
